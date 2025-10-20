@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scout de Vôlei Avançado</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="app">
+        <div id="setup-screen" class="screen active">
+            <header><h1>Configuração da Partida</h1></header>
+            <div class="player-management">
+                <h2>Gerenciar Jogadores</h2>
+                <div id="player-list-container"></div>
+                <button id="add-player-btn" class="btn btn-primary">Adicionar Jogador</button>
+                <button id="start-match-btn" class="btn btn-success">Iniciar Partida</button>
+            </div>
+        </div>
+
+        <div id="match-screen" class="screen">
+            <header><h1>Scout em Andamento</h1></header>
+            <main class="main-content">
+                <div class="court-container">
+                    <div class="team-header"><h2>Time da Casa</h2></div>
+                    <div id="home-court" class="court-half"></div>
+                    <div class="net"></div>
+                    <div id="away-court" class="court-half"></div>
+                    <div class="team-header"><h2>Time Visitante</h2></div>
+                </div>
+                <div class="controls-panel">
+                    <h3>Ação para: <span id="selected-player-info">Nenhum</span></h3>
+                    <div class="actions">
+                        <button class="action-btn" data-action="Saque">Saque</button>
+                        <button class="action-btn" data-action="Ataque">Ataque</button>
+                        <button class="action-btn" data-action="Passe">Passe</button>
+                        <button class="action-btn" data-action="Levantamento">Levantamento</button>
+                        <button class="action-btn" data-action="Bloqueio">Bloqueio</button>
+                        <button class="action-btn" data-action="Defesa">Defesa</button>
+                    </div>
+                    <div class="evaluation">
+                        <button class="eval-btn" data-quality="A">A (Ótimo)</button>
+                        <button class="eval-btn" data-quality="B">B (Bom)</button>
+                        <button class="eval-btn" data-quality="C">C (Regular)</button>
+                        <button class="eval-btn" data-quality="D">D (Erro)</button>
+                    </div>
+                    <div id="serve-type-container" class="serve-type hidden">
+                        <h4>Tipo de Saque:</h4>
+                        <button class="serve-type-btn" data-serve-type="Flutuante">Flutuante</button>
+                        <button class="serve-type-btn" data-serve-type="Viagem">Viagem</button>
+                        <button class="serve-type-btn" data-serve-type="Potente">Potente</button>
+                    </div>
+                    <div id="attack-type-container" class="attack-type hidden">
+                        <h4>Direção do Ataque:</h4>
+                        <button class="attack-type-btn" data-attack-type="Paralela">Paralela</button>
+                        <button class="attack-type-btn" data-attack-type="Diagonal">Diagonal</button>
+                    </div>
+                    <div id="set-target-container" class="set-target hidden">
+                        <h4>Levantamento para:</h4>
+                        <div id="target-players-list" class="target-players-grid"></div>
+                    </div>
+                    <div id="pass-serve-type-container" class="pass-serve-type hidden">
+                        <h4>Tipo de Saque Recebido:</h4>
+                        <button class="pass-serve-type-btn" data-pass-serve-type="Flutuante">Flutuante</button>
+                        <button class="pass-serve-type-btn" data-pass-serve-type="Viagem">Viagem</button>
+                        <button class="pass-serve-type-btn" data-pass-serve-type="Potente">Potente</button>
+                    </div>
+                </div>
+            </main>
+            
+            <div class="bench-display">
+                <h3>🪑 Banco de Reservas</h3>
+                <div class="bench-teams">
+                    <div class="bench-team home">
+                        <h4>🏠 Time da Casa</h4>
+                        <div id="home-bench-players" class="bench-players-grid"></div>
+                    </div>
+                    <div class="bench-team away">
+                        <h4>✈️ Time Visitante</h4>
+                        <div id="away-bench-players" class="bench-players-grid"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <footer>
+                <button id="view-stats-btn" class="btn btn-primary">Ver Estatísticas</button>
+                <button id="reset-match-btn" class="btn btn-danger">Resetar Ações</button>
+                <button id="back-to-setup-btn" class="btn btn-secondary">Gerenciar Jogadores</button>
+            </footer>
+        </div>
+
+        <div id="player-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3>Adicionar Jogador</h3>
+                <form id="player-form">
+                    <input type="text" id="player-name" placeholder="Nome do Jogador" required>
+                    <input type="number" id="player-number" placeholder="Número" required>
+                    <select id="player-team" required>
+                        <option value="home">Time da Casa</option>
+                        <option value="away">Time Visitante</option>
+                    </select>
+                    <select id="player-position" required>
+                        <option value="Ponteiro">Ponteiro</option>
+                        <option value="Central">Central</option>
+                        <option value="Oposto">Oposto</option>
+                        <option value="Levantador">Levantador</option>
+                        <option value="Líbero">Líbero</option>
+                    </select>
+                    <button type="submit" class="btn btn-success">Salvar Jogador</button>
+                </form>
+            </div>
+        </div>
+        <div id="stats-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3>📊 Estatísticas da Partida</h3>
+                <div class="stats-actions">
+                    <button id="download-report-btn" class="btn btn-primary">📥 Baixar Relatório</button>
+                </div>
+                <div id="stats-content"></div>
+            </div>
+        </div>
+        <div id="feedback-message"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
